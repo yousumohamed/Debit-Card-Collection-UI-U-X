@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jose Vaulted</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Add this line inside the <head> section of BOTH index.html and login.html -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <!-- ADD THESE TWO LINES FOR THE SNAKE ANIMATION -->
+    <div class="snake snake1"></div>
+    <div class="snake snake2"></div>
+
+    <!-- NEW FLOATING NAVIGATION BAR -->
+    <nav class="floating-nav">
+        <div class="nav-logo">
+            <!-- <img src="https://i.imgur.com/JzWfH8q.png" alt="TFKITY Logo" /> -->
+            <span>Jose</span>
+        </div>
+        <div class="nav-actions">
+            <a href="login.html" class="nav-link sign-in-btn">Sign in</a>
+            <a href="login.html" class="nav-link sign-up-btn">Sign up</a>
+        </div>
+    </nav>
+    <div class="page-container">
+        <header>
+            <div class="logo">
+                <!-- <img src="https://img.icons8.com/ios-filled/50/ffffff/card-wallet.png" alt="card icon" -->
+                <!-- class="logo-icon">
+                <span>Jose Vaulted</span> -->
+            </div>
+            <!-- <nav>
+                <a href="login.html" class="nav-link sign-in">Sign in</a>
+                <a href="login.html" class="nav-link sign-up">Sign up</a>
+            </nav> -->
+        </header>
+
+        <main>
+            <div class="welcome-text">
+                <h1>Welcome Back To<br><span class="highlight">JoseCards!</span></h1>
+                <p>Manage your cards efficiently and securely. Add, edit, and view all your cards in one place.</p>
+            </div>
+            <div class="cards-display">
+                <div class="card card-back">
+                    <div class="card-top">
+                        <span>VAULTED BANK</span>
+                        <span>VISA</span>
+                    </div>
+                    <div class="card-middle">
+                        <span>****</span>
+                        <span>****</span>
+                        <span>****</span>
+                        <span>0955</span>
+                    </div>
+                    <div class="card-bottom">
+                        <span>JOSE.BOT</span>
+                    </div>
+                </div>
+                <div class="card card-front">
+                    <div class="card-top">
+                        <span>VAULTED BANK</span>
+                        <span>Mastercard</span>
+                    </div>
+                    <div class="card-middle">
+                        <span>****</span>
+                        <span>****</span>
+                        <span>****</span>
+                        <span>5678</span>
+                    </div>
+                    <div class="card-bottom">
+                        <span>YUSUF</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

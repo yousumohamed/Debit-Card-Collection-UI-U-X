@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account / Sign In</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Add this line inside the <head> section of BOTH index.html and login.html -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="login-page-body">
+
+    <div class="login-container">
+        <!-- Left Panel with Image -->
+        <div class="login-image-panel">
+            <div class="image-panel-header">
+                <span class="image-panel-logo">AMU</span>
+                <a href="index.html" class="back-to-website-btn">Back to website →</a>
+            </div>
+            <div class="image-panel-footer">
+                <h2>Capturing Moments, Creating Memories</h2>
+                <div class="slider-dots">
+                    <span></span>
+                    <span></span>
+                    <span class="active"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel with Forms -->
+        <div class="login-form-panel">
+            <!-- Sign Up Form -->
+            <div id="signup-form" class="form-wrapper">
+                <h2>Create an account</h2>
+                <p>Already have an account? <a href="#" id="show-signin">Log in</a></p>
+                <form>
+                    <div class="input-group">
+                        <input type="text" id="username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email-signup" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="age" placeholder="Age" required>
+                    </div>
+                    <div class="input-group password-group">
+                        <input type="password" id="password-signup" placeholder="Enter your password" required>
+                        <span class="toggle-password" data-target="password-signup">👁️</span>
+                    </div>
+                    <button type="submit" class="btn-submit">Create account</button>
+                </form>
+                <div class="form-divider">Or register with</div>
+                <div class="social-login">
+                    <button class="btn-social google">Google</button>
+                    <button class="btn-social github">GitHub</button>
+                </div>
+            </div>
+
+            <!-- Sign In Form (initially hidden) -->
+            <div id="signin-form" class="form-wrapper" style="display: none;">
+                <h2>Welcome Back!</h2>
+                <p>Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+                <form>
+                    <div class="input-group">
+                        <input type="email" id="email-signin" placeholder="Username or Email" required>
+                    </div>
+                    <div class="input-group password-group">
+                        <input type="password" id="password-signin" placeholder="Enter your password" required>
+                        <span class="toggle-password" data-target="password-signin">👁️</span>
+                    </div>
+                    <button type="submit" class="btn-submit">Log in</button>
+                </form>
+                <div class="form-divider">Or log in with</div>
+                <div class="social-login">
+                    <button class="btn-social google">Google</button>
+                    <button class="btn-social github">GitHub</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

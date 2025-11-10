@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cards</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="cards-page-body-new">
+
+    <header class="new-header">
+        <h1>My Cards</h1>
+        <div class="user-profile-new">
+            <span class="user-icon">👤</span>
+            <span id="user-name-display">John Doe</span>
+            <button id="logout-button" class="btn-logout-new">Logout</button>
+        </div>
+    </header>
+
+    <main class="new-cards-container">
+        <div id="cards-grid" class="new-cards-grid">
+            <!-- Saved cards will be displayed here -->
+        </div>
+        <!-- The "Add New Card" button is now part of the grid -->
+        <div id="add-card-button-grid" class="add-card-placeholder">
+            <div class="plus-icon">+</div>
+            <div>Add New Card</div>
+        </div>
+    </main>
+
+    <!-- Modal for Adding a New Card (Completely Redesigned) -->
+    <div id="add-card-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content-new">
+            <button class="close-modal-btn">&times;</button>
+            <h3>Add New Card</h3>
+            
+            <!-- Live Card Preview -->
+            <div id="card-preview" class="card-preview">
+                <div class="card-preview-top">
+                    <span id="preview-type-logo"></span>
+                </div>
+                <div class="card-preview-number" id="preview-number">#### #### #### ####</div>
+                <div class="card-preview-bottom">
+                    <div>
+                        <div class="preview-label">Card Holder Name</div>
+                        <div id="preview-name">JOHN DOE</div>
+                    </div>
+                    <div>
+                        <div class="preview-label">Valid Thru</div>
+                        <div id="preview-expiry">MM/YY</div>
+                    </div>
+                </div>
+            </div>
+
+            <form id="add-card-form">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" required maxlength="19">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="card-holder-name">Card Holder Name</label>
+                        <input type="text" id="card-holder-name" required>
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="expiry-date">MM/YY</label>
+                        <input type="text" id="expiry-date" required placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="input-group">
+                        <label for="cvc">CVC</label>
+                        <input type="text" id="cvc" required maxlength="4">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Choose Background</label>
+                    <div id="background-selector" class="background-selector-new">
+                        <!-- Image Backgrounds -->
+                        <div class="bg-choice" data-bg="url('https://i.imgur.com/8f2c3vC.jpeg')" style="background-image: url('https://i.imgur.com/8f2c3vC.jpeg')"></div>
+                        <div class="bg-choice" data-bg="url('https://i.imgur.com/1X4YJ8p.jpeg')" style="background-image: url('https://i.imgur.com/1X4YJ8p.jpeg')"></div>
+                        <div class="bg-choice selected" data-bg="linear-gradient(45deg, #4d4cac, #8c43b3)" style="background: linear-gradient(45deg, #4d4cac, #8c43b3)"></div>
+                        <div class="bg-choice" data-bg="url('https://i.imgur.com/N42b3Nn.jpeg')" style="background-image: url('https://i.imgur.com/N42b3Nn.jpeg')"></div>
+                        <div class="bg-choice" data-bg="url('https://i.imgur.com/bZkfl2j.jpeg')" style="background-image: url('https://i.imgur.com/bZkfl2j.jpeg')"></div>
+                        <div class="bg-choice" data-bg="url('https://i.imgur.com/eS5aA5P.jpeg')" style="background-image: url('https://i.imgur.com/eS5aA5P.jpeg')"></div>
+                        <!-- Solid Color Backgrounds -->
+                        <div class="bg-choice" data-bg="#ff7f50" style="background-color: #ff7f50;"></div>
+                        <div class="bg-choice" data-bg="#8A2BE2" style="background-color: #8A2BE2;"></div>
+                        <div class="bg-choice" data-bg="#4169E1" style="background-color: #4169E1;"></div>
+                        <div class="bg-choice" data-bg="#2E8B57" style="background-color: #2E8B57;"></div>
+                        <div class="bg-choice" data-bg="#1E90FF" style="background-color: #1E90FF;"></div>
+                        <div class="bg-choice" data-bg="#DC143C" style="background-color: #DC143C;"></div>
+                    </div>
+                </div>
+                
+                <div class="modal-actions-new">
+                    <button type="button" class="btn-cancel-new">Cancel</button>
+                    <button type="submit" class="btn-save-new">Save Card</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
